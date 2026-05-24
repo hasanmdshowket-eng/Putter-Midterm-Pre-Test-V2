@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge English: C1 Advanced Pre-Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Academic and Elegant UI Custom Styles */
+        :root {
+            --cambridge-blue: #003366;
+            --crimson-red: #A32638;
+            --paper-bg: #FAFAF7;
+            --text-main: #1A1A1A;
+            --gold-accent: #C5A059;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--paper-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .academic-border {
+            border: 4px double var(--cambridge-blue);
+        }
+
+        .shadow-elegant {
+            box-shadow: 0 10px 30px rgba(0, 51, 102, 0.1);
+        }
+
+        .header-bg {
+            background-color: var(--cambridge-blue);
+            color: white;
+            border-bottom: 5px solid var(--gold-accent);
+        }
+
+        .drop-cap:first-letter {
+            float: left;
+            font-size: 3.8rem;
+            line-height: 0.85;
+            padding-top: 4px;
+            padding-right: 8px;
+            padding-left: 0px;
+            color: var(--cambridge-blue);
+            font-weight: bold;
+        }
+
+        /* Text Input Styling for Cloze & Transformation */
+        .cloze-input {
+            border: none;
+            border-bottom: 2px solid var(--cambridge-blue);
+            background: rgba(255, 255, 255, 0.5);
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            text-align: center;
+            width: 140px;
+            outline: none;
+            margin: 0 4px;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: var(--cambridge-blue);
+        }
+        
+        .cloze-input.long-input {
+            width: 300px;
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .cloze-input:focus {
+            border-bottom-color: var(--crimson-red);
+            background: #fff9e6;
+        }
+
+        /* Custom Radio Buttons */
+        .mcq-label {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+            background-color: white;
+        }
+        .mcq-label:hover {
+            background-color: #f0f4f8;
+            border-color: var(--cambridge-blue);
+        }
+        .mcq-label input[type="radio"] {
+            margin-right: 12px;
+            accent-color: var(--cambridge-blue);
+            transform: scale(1.2);
+        }
+
+        .section-header {
+            background-color: #e6edf2;
+            border-left: 6px solid var(--cambridge-blue);
+            padding: 12px 20px;
+            margin: 2.5rem 0 1.5rem 0;
+        }
+
+        /* Reading Box */
+        .reading-box {
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            padding: 2rem;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.03);
+            text-align: justify;
+        }
+
+        /* Table Styling for Options */
+        .options-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .options-table th, .options-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        .options-table th {
+            background-color: var(--cambridge-blue);
+            color: white;
+            font-weight: normal;
+        }
+
+        /* Modal specific */
+        #results-modal {
+            background: rgba(0, 15, 30, 0.8);
+            backdrop-filter: blur(4px);
+        }
+        
+        .bar-bg {
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            height: 1.25rem;
+        }
+        .bar-fill {
+            height: 100%;
+            transition: width 1s ease-out;
+        }
+        
+        /* Sticky Timer Animation */
+        @keyframes pulse-red {
+            0% { color: white; }
+            50% { color: #ffcccc; transform: scale(1.05); }
+            100% { color: white; }
+        }
+        .time-critical {
+            animation: pulse-red 1s infinite;
+            background-color: var(--crimson-red) !important;
+            border-color: white !important;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col items-center">
+
+    <!-- START SCREEN -->
+    <div id="start-screen" class="fixed inset-0 flex items-center justify-center bg-[var(--paper-bg)] z-50 p-4">
+        <div class="max-w-3xl bg-white p-12 academic-border shadow-elegant relative text-center">
+            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white px-4">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Coat_of_Arms_of_the_University_of_Cambridge.svg/120px-Coat_of_Arms_of_the_University_of_Cambridge.svg.png" alt="Crest Placeholder" class="h-20 opacity-80" onerror="this.style.display='none'">
+            </div>
+            
+            <h1 class="text-4xl font-bold text-[var(--cambridge-blue)] mt-6 tracking-wide">CAMBRIDGE ENGLISH: C1 ADVANCED</h1>
+            <h2 class="text-2xl text-[var(--crimson-red)] font-semibold mt-2 mb-6">USE OF ENGLISH & READING – GRAMMAR FOCUS PRE-TEST</h2>
+            
+            <div class="bg-gray-50 border border-gray-300 p-6 text-left text-lg mb-8 mx-auto max-w-xl">
+                <p class="mb-2"><strong>Course:</strong> English 3 (E22101) | Academic Year 1/2026</p>
+                <p class="mb-2"><strong>Time Allowed:</strong> 40 minutes</p>
+                <p class="mb-4"><strong>Total Marks:</strong> 50</p>
+                
+                <p class="font-bold underline mb-1">INSTRUCTIONS</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>This paper contains <strong>Parts 1–5</strong>.</li>
+                    <li>Answer all questions directly on this digital paper.</li>
+                    <li>The timer will begin immediately upon clicking start.</li>
+                    <li>An analytical report will be generated automatically upon submission to guide your 2-month lesson plan.</li>
+                </ul>
+            </div>
+            
+            <div class="flex flex-col items-center gap-4">
+                <input type="text" id="candidate-name" placeholder="Enter Candidate Name" class="border-2 border-gray-400 p-3 w-80 text-center font-bold text-lg focus:border-[var(--cambridge-blue)] outline-none" required>
+                <button onclick="startTest()" class="bg-[var(--cambridge-blue)] hover:bg-[#002244] text-white font-bold py-4 px-12 text-xl transition-all shadow-md">
+                    BEGIN EXAMINATION
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STICKY HEADER WITH TIMER -->
+    <header id="exam-header" class="w-full header-bg py-3 px-8 sticky top-0 z-40 hidden flex justify-between items-center shadow-md">
+        <div>
+            <h1 class="text-xl font-bold tracking-widest uppercase">C1 Advanced Pre-Test</h1>
+            <p class="text-sm text-gray-200">Candidate: <span id="display-name" class="font-bold text-white"></span></p>
+        </div>
+        <div id="timer-box" class="bg-white text-[var(--cambridge-blue)] px-6 py-2 rounded-sm shadow-inner flex flex-col items-center border-2 border-[var(--gold-accent)] transition-colors">
+            <span class="text-xs font-bold uppercase tracking-widest opacity-80">Time Remaining</span>
+            <span id="timer-display" class="text-3xl font-bold font-mono tracking-wider">40:00</span>
+        </div>
+    </header>
+
+    <!-- EXAM CONTENT -->
+    <main id="exam-content" class="w-full max-w-5xl bg-white my-10 p-12 academic-border shadow-elegant hidden">
+        <form id="exam-form">
+
+            <!-- PART 1 -->
+            <section class="mb-14">
+                <div class="section-header">
+                    <h2 class="text-2xl font-bold text-[var(--cambridge-blue)]">PART 1: MULTIPLE-CHOICE CLOZE</h2>
+                    <p class="italic mt-1 text-gray-700">For questions 1–8, read the text below and decide which answer (A, B, C or D) best fits each gap. There is an example at the beginning (0).</p>
+                </div>
+
+                <div class="reading-box mb-8 text-lg">
+                    <h3 class="font-bold text-xl text-center mb-6">The Evolution of Workplace Communication</h3>
+                    <p class="mb-4">
+                        <span class="drop-cap">I</span>n today's globalised economy, effective communication <strong>(0) <u>known</u></strong> essential for professional success. Many organisations now <strong>(1)</strong> _____ heavily on digital platforms to facilitate collaboration across time zones. While these tools offer unprecedented convenience, they also present unique challenges.
+                    </p>
+                    <p class="mb-4">
+                        Research <strong>(2)</strong> _____ that employees who engage in regular face-to-face interactions report higher levels of job satisfaction than those who rely <strong>(3)</strong> _____ on virtual communication. This is not to suggest that technology is detrimental; <strong>(4)</strong> _____, when used appropriately, it can significantly enhance productivity.
+                    </p>
+                    <p class="mb-4">
+                        Managers <strong>(5)</strong> _____ consider the nature of their message before selecting a communication channel. Sensitive feedback, for instance, <strong>(6)</strong> _____ be delivered in person whenever possible, as tone and body language convey nuances that text alone cannot capture. Conversely, routine updates <strong>(7)</strong> _____ efficiently via email or messaging apps.
+                    </p>
+                    <p>
+                        Ultimately, the <strong>(8)</strong> _____ communicators are those who adapt their style to suit both the context and the recipient.
+                    </p>
+                </div>
+
+                <!-- Part 1 Questions grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                    <!-- Dynamic Generation for Q1-Q8 -->
+                    <script>
+                        const p1Options = [
+                            { q: 1, ops: ["depend", "are depending", "have depended", "had depended"] },
+                            { q: 2, ops: ["is showing", "shows", "has shown", "showed"] },
+                            { q: 3, ops: ["exclusive", "exclusively", "exclusivity", "exclusiveness"] },
+                            { q: 4, ops: ["on the contrary", "in contrast", "nevertheless", "however"] },
+                            { q: 5, ops: ["ought", "should", "must", "need"] },
+                            { q: 6, ops: ["should", "could", "might", "would"] },
+                            { q: 7, ops: ["can handle", "can be handled", "are handling", "have handled"] },
+                            { q: 8, ops: ["most effective", "more effective", "effectivest", "effective"] }
+                        ];
+                        const labels = ['A', 'B', 'C', 'D'];
+                        p1Options.forEach(item => {
+                            document.write(`<div class="bg-gray-50 p-4 border border-gray-200 rounded">
+                                <span class="font-bold text-lg text-[var(--cambridge-blue)] block mb-2">Question ${item.q}</span>
+                                <div class="grid grid-cols-2 gap-2">`);
+                            item.ops.forEach((op, idx) => {
+                                document.write(`
+                                    <label class="mcq-label">
+                                        <input type="radio" name="q${item.q}" value="${labels[idx]}">
+                                        <span class="font-bold mr-2">${labels[idx]})</span> ${op}
+                                    </label>`);
+                            });
+                            document.write(`</div></div>`);
+                        });
+                    </script>
+                </div>
+            </section>
+
+            <!-- PART 2 -->
+            <section class="mb-14">
+                <div class="section-header">
+                    <h2 class="text-2xl font-bold text-[var(--cambridge-blue)]">PART 2: OPEN CLOZE</h2>
+                    <p class="italic mt-1 text-gray-700">For questions 9–16, read the text below and think of the word which best fits each gap. Use only <strong>one word</strong> in each gap.</p>
+                </div>
+
+                <div class="reading-box text-lg leading-loose">
+                    <h3 class="font-bold text-xl text-center mb-6">Understanding Stative Verbs</h3>
+                    <p class="mb-4">
+                        Stative verbs describe states rather than actions, and <strong>(0) <u class="text-[var(--cambridge-blue)]">as</u></strong> such, they are rarely used in continuous tenses. Verbs related to thoughts and emotions – such as <em>believe</em>, <em>understand</em>, <strong>(9)</strong> <input type="text" name="q9" class="cloze-input" autocomplete="off" spellcheck="false"> <em>prefer</em> – typically follow this pattern. For instance, we say "I understand the problem" rather than "I am understanding the problem".
+                    </p>
+                    <p class="mb-4">
+                        There are exceptions, however. Some stative verbs <strong>(10)</strong> <input type="text" name="q10" class="cloze-input" autocomplete="off" spellcheck="false"> be used in the continuous form when they describe a temporary behaviour rather than a permanent state. Consider the difference between "He is rude" (a general characteristic) and "He is <strong>(11)</strong> <input type="text" name="q11" class="cloze-input" autocomplete="off" spellcheck="false"> rude today" (unusual behaviour).
+                    </p>
+                    <p class="mb-4">
+                        Additionally, certain verbs can function <strong>(12)</strong> <input type="text" name="q12" class="cloze-input" autocomplete="off" spellcheck="false"> as stative or dynamic depending on context. The verb <em>think</em>, for example, is stative when it means "believe" ("I think it's going to rain"), but dynamic when it means "consider" ("I'm thinking about your proposal").
+                    </p>
+                    <p class="mb-4">
+                        Learners often find this distinction challenging, <strong>(13)</strong> <input type="text" name="q13" class="cloze-input" autocomplete="off" spellcheck="false"> it becomes easier with practice. One useful strategy is to ask: "Can this action be observed?" If the answer is no, the verb is <strong>(14)</strong> <input type="text" name="q14" class="cloze-input" autocomplete="off" spellcheck="false"> likely stative.
+                    </p>
+                    <p>
+                        Remember: mastery of stative verbs not only improves grammatical accuracy but also enables <strong>(15)</strong> <input type="text" name="q15" class="cloze-input" autocomplete="off" spellcheck="false"> precise and natural-sounding communication. With consistent effort, any learner <strong>(16)</strong> <input type="text" name="q16" class="cloze-input" autocomplete="off" spellcheck="false"> achieve this level of proficiency.
+                    </p>
+                </div>
+            </section>
+
+            <!-- PART 3 -->
+            <section class="mb-14">
+                <div class="section-header">
+                    <h2 class="text-2xl font-bold text-[var(--cambridge-blue)]">PART 3: WORD FORMATION</h2>
+                    <p class="italic mt-1 text-gray-700">For questions 17–24, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line.</p>
+                </div>
+
+                <table class="w-full text-lg border-collapse">
+                    <tbody>
+                        <tr class="border-b border-gray-300">
+                            <td class="py-4 pr-4 align-top text-justify">
+                                <h3 class="font-bold text-xl text-center mb-4">The Art of Comparison</h3>
+                                When describing differences between objects, ideas, or experiences, the <strong>(0) <u class="text-[var(--cambridge-blue)]">comparison</u></strong> of adjectives plays a crucial role in effective communication. 
+                            </td>
+                            <td class="py-4 pl-4 align-top w-48 font-bold tracking-widest text-[var(--crimson-red)] text-right">COMPARE</td>
+                        </tr>
+                        <tr class="border-b border-gray-300">
+                            <td class="py-4 pr-4">At the most basic level, we use the <strong>(17)</strong> <input type="text" name="q17" class="cloze-input" autocomplete="off" spellcheck="false"> form to compare two items.</td>
+                            <td class="py-4 pl-4 align-middle font-bold tracking-widest text-[var(--crimson-red)] text-right">COMPARE</td>
+                        </tr>
+                        <tr class="border-b border-gray-300 bg-gray-50">
+                            <td class="py-4 pr-4">However, many learners mistakenly add "-er" to longer adjectives, producing <strong>(18)</strong> <input type="text" name="q18" class="cloze-input" autocomplete="off" spellcheck="false"> forms such as "more better".</td>
+                            <td class="py-4 pl-4 align-middle font-bold tracking-widest text-[var(--crimson-red)] text-right">ACCEPT</td>
+                        </tr>
+                        <tr class="border-b border-gray-300">
+                            <td class="py-4 pr-4">The <strong>(19)</strong> <input type="text" name="q19" class="cloze-input" autocomplete="off" spellcheck="false"> approach is to use "more" or "most" with adjectives of three or more syllables.</td>
+                            <td class="py-4 pl-4 align-middle font-bold tracking-widest text-[var(--crimson-red)] text-right">RECOMMEND</td>
+                        </tr>
+                        <tr class="border-b border-gray-300 bg-gray-50">
+                            <td class="py-4 pr-4">There are also <strong>(20)</strong> <input type="text" name="q20" class="cloze-input" autocomplete="off" spellcheck="false"> exceptions: some two-syllable adjectives can take either form.</td>
+                            <td class="py-4 pl-4 align-middle font-bold tracking-widest text-[var(--crimson-red)] text-right">NUMER</td>
+                        </tr>
+                        <tr class="border-b border-gray-300">
+                            <td class="py-4 pr-4">For instance, both "cleverer" and "more clever" are grammatically <strong>(21)</strong> <input type="text" name="q21" class="cloze-input" autocomplete="off" spellcheck="false">.</td>
+                            <td class="py-4 pl-4 align-middle font-bold tracking-widest text-[var(--crimson-red)] text-right">CORRECT</td>
+                        </tr>
+                        <tr class="border-b border-gray-300 bg-gray-50">
+                            <td class="py-4 pr-4">When expressing extreme differences, intensifiers such as "far", "considerably", or "significantly" can be added to <strong>(22)</strong> <input type="text" name="q22" class="cloze-input" autocomplete="off" spellcheck="false"> the comparative.</td>
+                            <td class="py-4 pl-4 align-middle font-bold tracking-widest text-[var(--crimson-red)] text-right">STRONG</td>
+                        </tr>
+                        <tr class="border-b border-gray-300">
+                            <td class="py-4 pr-4">Finally, remember that certain adjectives – such as <em>unique</em>, <em>perfect</em>, or <em>dead</em> – are theoretically <strong>(23)</strong> <input type="text" name="q23" class="cloze-input" autocomplete="off" spellcheck="false"> and should not be compared.</td>
+                            <td class="py-4 pl-4 align-middle font-bold tracking-widest text-[var(--crimson-red)] text-right">COMPARE</td>
+                        </tr>
+                        <tr class="border-b border-gray-300 bg-gray-50">
+                            <td class="py-4 pr-4">Mastering these nuances enables speakers to convey subtle distinctions with <strong>(24)</strong> <input type="text" name="q24" class="cloze-input" autocomplete="off" spellcheck="false"> and confidence.</td>
+                            <td class="py-4 pl-4 align-middle font-bold tracking-widest text-[var(--crimson-red)] text-right">PRECISE</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- PART 4 -->
+            <section class="mb-14">
+                <div class="section-header">
+                    <h2 class="text-2xl font-bold text-[var(--cambridge-blue)]">PART 4: KEY WORD TRANSFORMATION</h2>
+                    <p class="italic mt-1 text-gray-700">For questions 25–36, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. <strong>Do not change the word given.</strong> You must use between <strong>3 and 8 words</strong>, including the word given.</p>
+                </div>
+
+                <div class="space-y-6 text-lg">
+                    <!-- Q25 to Q36 Dynamic rendering -->
+                    <script>
+                        const transformations = [
+                            { q: 25, src: "I started learning French three years ago and I still study it regularly.", word: "BEEN", pre: "I", post: "French for three years." },
+                            { q: 26, src: "It's possible that she forgot about the meeting.", word: "MIGHT", pre: "She", post: "about the meeting." },
+                            { q: 27, src: "This is the most challenging project I have ever undertaken.", word: "EVER", pre: "I have", post: "challenging project." },
+                            { q: 28, src: "You were not required to submit the draft early, but you did.", word: "HAVE", pre: "You", post: "the draft early." },
+                            { q: 29, src: "The results were not as conclusive as we had anticipated.", word: "THAN", pre: "The results were", post: "we had anticipated." },
+                            { q: 30, src: "He rarely arrives late to appointments.", word: "IS", pre: "Hardly", post: "late to appointments." },
+                            { q: 31, src: "I'm certain that he didn't receive our email.", word: "CAN'T", pre: "He", post: "our email." },
+                            { q: 32, src: "There wasn't much information available on the topic.", word: "LITTLE", pre: "There was", post: "available on the topic." },
+                            { q: 33, src: "She has more experience than any other candidate.", word: "MOST", pre: "She has", post: "all the candidates." },
+                            { q: 34, src: "It's advisable to review the guidelines before starting.", word: "SHOULD", pre: "You", post: "the guidelines before starting." },
+                            { q: 35, src: "The meeting had already started when I arrived.", word: "TIME", pre: "By", post: ", the meeting had already started." },
+                            { q: 36, src: "Understanding stative verbs is essential for advanced proficiency.", word: "ESSENCE", pre: "Understanding stative verbs is", post: "advanced proficiency." }
+                        ];
+
+                        transformations.forEach(item => {
+                            document.write(`
+                            <div class="p-5 border border-gray-200 bg-white shadow-sm rounded relative">
+                                <span class="absolute top-5 left-4 font-bold text-xl text-[var(--cambridge-blue)]">${item.q}.</span>
+                                <div class="ml-10">
+                                    <p class="mb-2 text-gray-800">${item.src}</p>
+                                    <p class="font-bold text-[var(--crimson-red)] tracking-wider mb-2">${item.word}</p>
+                                    <div class="flex items-baseline flex-wrap gap-2 mt-2">
+                                        <span>${item.pre}</span>
+                                        <input type="text" name="q${item.q}" class="cloze-input long-input" autocomplete="off" spellcheck="false">
+                                        <span>${item.post}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            `);
+                        });
+                    </script>
+                </div>
+            </section>
+
+            <!-- PART 5 -->
+            <section class="mb-10">
+                <div class="section-header">
+                    <h2 class="text-2xl font-bold text-[var(--cambridge-blue)]">PART 5: MULTIPLE CHOICE READING</h2>
+                    <p class="italic mt-1 text-gray-700">For questions 37–50, read the text below and choose the answer (A, B, C or D) which you think fits best according to the text. Pay attention to grammatical structures.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Reading Text (Left Col) -->
+                    <div class="reading-box text-[1.05rem] leading-relaxed col-span-1 lg:sticky lg:top-24 h-max overflow-y-auto" style="max-height: 80vh;">
+                        <h3 class="font-bold text-xl text-center mb-6">The Grammar of Professional Success</h3>
+                        <p class="mb-4">In an increasingly competitive global job market, linguistic precision has become a key differentiator. Professionals who master the subtleties of English grammar – particularly tense usage, modal expressions, and comparative structures – communicate with greater clarity and authority.</p>
+                        
+                        <p class="mb-4">Consider the difference between "I work on this project" and "I have been working on this project". The present simple suggests a habitual action, while the present perfect continuous emphasises duration and ongoing relevance. In a performance review, the latter construction <strong>(37)</strong> _____ a stronger impression of sustained commitment.</p>
+                        
+                        <p class="mb-4">Similarly, stative verbs require careful handling. While we naturally say "I understand your concern", using "I am understanding" <strong>(38)</strong> _____ as non-native or unpolished. Yet context matters: "The soup is tasting delicious" might be acceptable in a culinary review where the focus is on the immediate sensory experience.</p>
+                        
+                        <p class="mb-4">When comparing options, advanced speakers avoid common pitfalls. Rather than saying "more superior", they recognise that <em>superior</em> is already a comparative form requiring "to", not "than". Such precision <strong>(39)</strong> _____ credibility in negotiations and presentations.</p>
+                        
+                        <p class="mb-4">Past tense usage also conveys nuanced meaning. The past perfect ("had completed") signals that one action preceded another in the past, a distinction crucial for accurate project reporting. Misusing this tense <strong>(40)</strong> _____ confusion about timelines and responsibilities.</p>
+                        
+                        <p class="mb-4">Quantifiers, though seemingly minor, significantly impact tone. "Few participants responded" suggests disappointment, whereas "A few participants responded" implies cautious optimism. Choosing appropriately <strong>(41)</strong> _____ the speaker's attitude and expectations.</p>
+                        
+                        <p class="mb-4">Modal verbs express degrees of certainty, obligation, and possibility. "You must submit by Friday" conveys non-negotiable requirement, while "You should submit by Friday" offers advice. In cross-cultural teams, such distinctions <strong>(42)</strong> _____ misunderstandings if not carefully calibrated.</p>
+                        
+                        <p class="mb-4">Ultimately, grammatical sophistication is not about rigid rule-following but about strategic choice. The most effective communicators <strong>(43)</strong> _____ their language to context, audience, and purpose. They recognise that grammar is a tool for meaning-making, not merely a set of constraints.</p>
+                        
+                        <p class="mb-4">For learners aiming at C1 proficiency, focused practice on these areas yields substantial returns. Regular exposure to authentic texts, combined with deliberate error analysis, <strong>(44)</strong> _____ gradual but steady improvement. As one language coach notes, "Mastery comes not from avoiding mistakes, but from understanding <strong>(45)</strong> _____ they occur and how to refine them."</p>
+                        
+                        <p class="mb-4">In professional settings, this level of control <strong>(46)</strong> _____ not only linguistic accuracy but also interpersonal effectiveness. Colleagues and clients perceive grammatically precise speakers as more competent, reliable, and thoughtful.</p>
+                        
+                        <p class="mb-4">Therefore, investing time in mastering present and past tenses, stative verbs, comparisons, quantifiers, and modals <strong>(47)</strong> _____ a strategic career decision. The returns – clearer communication, stronger professional relationships, and enhanced credibility – <strong>(48)</strong> _____ well worth the effort.</p>
+                        
+                        <p>As the workplace continues to evolve, so too <strong>(49)</strong> _____ the importance of linguistic agility. Those who cultivate this skill <strong>(50)</strong> _____ themselves for success in an interconnected world.</p>
+                    </div>
+
+                    <!-- Questions (Right Col) -->
+                    <div class="col-span-1 space-y-4">
+                        <script>
+                            const p5Options = [
+                                { q: 37, ops: ["makes", "is making", "has made", "made"] },
+                                { q: 38, ops: ["may sound", "sounds", "is sounding", "has sounded"] },
+                                { q: 39, ops: ["enhances", "is enhancing", "has enhanced", "enhanced"] },
+                                { q: 40, ops: ["could cause", "must cause", "should cause", "would have caused"] },
+                                { q: 41, ops: ["conveys", "is conveying", "has conveyed", "conveyed"] },
+                                { q: 42, ops: ["might lead to", "must lead to", "should lead to", "would have led to"] },
+                                { q: 43, ops: ["adapt", "are adapting", "have adapted", "had adapted"] },
+                                { q: 44, ops: ["fosters", "is fostering", "has fostered", "fostered"] },
+                                { q: 45, ops: ["why", "when", "where", "how"] },
+                                { q: 46, ops: ["demonstrates", "is demonstrating", "has demonstrated", "demonstrated"] },
+                                { q: 47, ops: ["represents", "is representing", "has represented", "represented"] },
+                                { q: 48, ops: ["are", "is", "have been", "were"] },
+                                { q: 49, ops: ["does", "is", "has", "will"] },
+                                { q: 50, ops: ["position", "are positioning", "have positioned", "will position"] }
+                            ];
+                            p5Options.forEach(item => {
+                                document.write(`<div class="bg-gray-50 p-4 border border-gray-200 rounded">
+                                    <span class="font-bold text-lg text-[var(--cambridge-blue)] block mb-2">Question ${item.q}</span>
+                                    <div class="flex flex-col gap-2">`);
+                                item.ops.forEach((op, idx) => {
+                                    document.write(`
+                                        <label class="mcq-label">
+                                            <input type="radio" name="q${item.q}" value="${labels[idx]}">
+                                            <span class="font-bold mr-3">${labels[idx]})</span> ${op}
+                                        </label>`);
+                                });
+                                document.write(`</div></div>`);
+                            });
+                        </script>
+                    </div>
+                </div>
+            </section>
+
+            <div class="mt-16 pt-8 border-t-2 border-dashed border-gray-400 text-center">
+                <p class="mb-4 text-gray-600 italic">Please review all answers before submission. The test will automatically grade upon clicking.</p>
+                <button type="button" onclick="submitTest()" class="bg-[var(--cambridge-blue)] hover:bg-[#002244] text-white font-bold py-4 px-16 rounded text-2xl transition-all shadow-elegant uppercase tracking-widest border border-transparent hover:border-[var(--gold-accent)]">
+                    Submit Examination
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- RESULTS MODAL -->
+    <div id="results-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden w-full h-full p-4">
+        <div class="bg-white rounded-lg shadow-2xl max-w-3xl w-full border-t-8 border-[var(--cambridge-blue)] flex flex-col max-h-[90vh]">
+            
+            <div class="p-8 pb-4 border-b border-gray-200 text-center shrink-0">
+                <h2 class="text-3xl font-bold text-[var(--cambridge-blue)] mb-1 uppercase">Examination Concluded</h2>
+                <p class="text-gray-600 italic mb-4">Candidate: <span id="modal-candidate-name" class="font-bold"></span></p>
+                <div class="inline-block bg-[#f8f9fa] border border-gray-300 rounded px-10 py-4 shadow-sm">
+                    <span class="text-gray-500 font-bold uppercase tracking-widest text-xs block mb-1">Total Score</span>
+                    <div class="text-5xl font-bold text-[var(--crimson-red)]" id="final-score">0 / 50</div>
+                    <div id="cefr-grade" class="text-lg font-bold text-[var(--cambridge-blue)] mt-2"></div>
+                </div>
+            </div>
+
+            <div class="p-8 overflow-y-auto flex-1">
+                <h3 class="font-bold text-[var(--cambridge-blue)] mb-4 text-xl border-b pb-2">Sectional Performance Breakdown</h3>
+                <div id="performance-bars" class="space-y-5">
+                    <!-- Progress bars injected via JS -->
+                </div>
+            </div>
+
+            <div class="p-6 bg-gray-50 border-t border-gray-200 rounded-b-lg text-center shrink-0">
+                <p class="text-gray-700 mb-4 font-bold text-sm">
+                    Your detailed pedagogical report is ready. This includes item-wise error analysis and a 2-month lesson design guide.
+                </p>
+                <button onclick="downloadReport()" class="bg-[#107c41] hover:bg-[#0a4f29] text-white font-bold py-3 px-8 rounded shadow flex items-center justify-center mx-auto transition-colors">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Download Analytics & Lesson Plan (.doc)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Answer Key based on the prompt's specifications
+        const answerKey = {
+            q1: "A", q2: "B", q3: "B", q4: "A", q5: "B", q6: "A", q7: "B", q8: "A",
+            q9: ["and"], q10: ["can"], q11: ["being"], q12: ["either"], q13: ["but"], q14: ["more"], q15: ["more"], q16: ["can"],
+            q17: ["comparative"], q18: ["unacceptable"], q19: ["recommended"], q20: ["numerous"], q21: ["correct"], q22: ["strengthen"], q23: ["incomparable"], q24: ["precision"],
+            q25: ["have been learning"], 
+            q26: ["might have forgotten"], 
+            q27: ["never undertaken a more"], 
+            q28: ["needn't have submitted", "need not have submitted"], 
+            q29: ["less conclusive than"], 
+            q30: ["ever is he"], 
+            q31: ["can't have received", "cannot have received"], 
+            q32: ["little information"], 
+            q33: ["the most experience of"], 
+            q34: ["should review"], 
+            q35: ["the time i arrived"], 
+            q36: ["of the essence for"],
+            q37: "A", q38: "A", q39: "A", q40: "A", q41: "A", q42: "A", q43: "A", q44: "A", q45: "A", q46: "A", q47: "A", q48: "A", q49: "A", q50: "D"
+        };
+
+        // Section mappings for the report
+        const sections = {
+            "Part 1: Multiple-Choice Cloze": { ids: Array.from({length: 8}, (_, i) => `q${i+1}`), total: 8, focus: "Vocabulary & Grammar in Context" },
+            "Part 2: Open Cloze": { ids: Array.from({length: 8}, (_, i) => `q${i+9}`), total: 8, focus: "Grammatical Structure & Stative Verbs" },
+            "Part 3: Word Formation": { ids: Array.from({length: 8}, (_, i) => `q${i+17}`), total: 8, focus: "Morphology & Adjective Forms" },
+            "Part 4: Key Word Transformation": { ids: Array.from({length: 12}, (_, i) => `q${i+25}`), total: 12, focus: "Syntax Rephrasing (Tenses, Modals, Quantifiers)" },
+            "Part 5: Multiple Choice Reading": { ids: Array.from({length: 14}, (_, i) => `q${i+37}`), total: 14, focus: "Reading Comprehension via Grammar" }
+        };
+
+        let timeRemaining = 40 * 60; // 40 minutes in seconds
+        let timerInterval;
+        let gradingData = {};
+        let candidateName = "";
+
+        function startTest() {
+            const nameInput = document.getElementById('candidate-name').value.trim();
+            if (!nameInput) {
+                alert("Please enter your name to begin the examination.");
+                return;
+            }
+            candidateName = nameInput;
+            document.getElementById('display-name').innerText = candidateName;
+            
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('exam-header').classList.remove('hidden');
+            document.getElementById('exam-content').classList.remove('hidden');
+            
+            // Initiate Timer
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                let m = Math.floor(timeRemaining / 60);
+                let s = timeRemaining % 60;
+                let display = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                
+                const timerEl = document.getElementById('timer-display');
+                const timerBox = document.getElementById('timer-box');
+                timerEl.innerText = display;
+                
+                if (timeRemaining <= 300 && !timerBox.classList.contains('time-critical')) {
+                    timerBox.classList.add('time-critical');
+                }
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        function checkAnswer(id, userVal) {
+            let correctAns = answerKey[id];
+            if (Array.isArray(correctAns)) {
+                // Text Inputs (Parts 2, 3, 4) - Lowercase, normalize spaces
+                userVal = userVal.trim().toLowerCase().replace(/\s+/g, ' ');
+                return correctAns.some(ans => ans.toLowerCase() === userVal);
+            } else {
+                // MCQ (Parts 1, 5)
+                return userVal === correctAns;
+            }
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            const form = document.getElementById('exam-form');
+            const formData = new FormData(form);
+            
+            let totalScore = 0;
+            let sectionResults = {};
+
+            // Initialize section objects
+            for (let sec in sections) {
+                sectionResults[sec] = { correct: 0, total: sections[sec].total, errors: [] };
+            }
+
+            // Grade all 50 items
+            for (let i = 1; i <= 50; i++) {
+                let qid = `q${i}`;
+                let userVal = formData.get(qid) || "";
+                let isCorrect = checkAnswer(qid, userVal);
+                
+                if (isCorrect) totalScore++;
+
+                // Map to section
+                for (let sec in sections) {
+                    if (sections[sec].ids.includes(qid)) {
+                        if (isCorrect) {
+                            sectionResults[sec].correct++;
+                        } else {
+                            sectionResults[sec].errors.push({
+                                id: qid, 
+                                given: userVal || "(Blank)", 
+                                expected: Array.isArray(answerKey[qid]) ? answerKey[qid][0] : answerKey[qid]
+                            });
+                        }
+                        break;
+                    }
+                }
+            }
+
+            // Determine Grade based on syllabus rubric
+            let gradeStr = "";
+            if (totalScore >= 45) gradeStr = "Grade: A (C1 Advanced)";
+            else if (totalScore >= 40) gradeStr = "Grade: B (C1 Advanced)";
+            else if (totalScore >= 35) gradeStr = "Grade: C (C1 Advanced)";
+            else if (totalScore >= 30) gradeStr = "Grade: Borderline (B2 Upper-Int)";
+            else gradeStr = "Grade: Needs Improvement (< B2)";
+
+            gradingData = {
+                candidate: candidateName,
+                totalScore: totalScore,
+                grade: gradeStr,
+                percentage: (totalScore / 50) * 100,
+                sections: sectionResults
+            };
+
+            showResultsModal();
+        }
+
+        function showResultsModal() {
+            document.getElementById('exam-header').classList.add('hidden');
+            document.getElementById('exam-content').classList.add('hidden');
+            document.getElementById('results-modal').style.display = 'flex';
+            
+            document.getElementById('modal-candidate-name').innerText = gradingData.candidate;
+            document.getElementById('final-score').innerText = `${gradingData.totalScore} / 50`;
+            document.getElementById('cefr-grade').innerText = gradingData.grade;
+
+            const barsContainer = document.getElementById('performance-bars');
+            barsContainer.innerHTML = '';
+
+            for (const [sec, data] of Object.entries(gradingData.sections)) {
+                let percent = (data.correct / data.total) * 100;
+                let colorClass = percent >= 80 ? 'bg-[#107c41]' : (percent >= 60 ? 'bg-[#ffb900]' : 'bg-[var(--crimson-red)]');
+                
+                barsContainer.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-bold text-gray-800">${sec}</span>
+                            <span class="font-bold text-gray-600">${data.correct}/${data.total} (${Math.round(percent)}%)</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div class="bar-fill ${colorClass}" style="width: 0%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Animate bars
+            setTimeout(() => {
+                const bars = document.querySelectorAll('.bar-fill');
+                let i = 0;
+                for (const sec in gradingData.sections) {
+                    let percent = (gradingData.sections[sec].correct / gradingData.sections[sec].total) * 100;
+                    bars[i].style.width = `${percent}%`;
+                    i++;
+                }
+            }, 100);
+        }
+
+        function generateWordHTML() {
+            let html = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>Analytical Report - ${gradingData.candidate}</title>
+                    <style>
+                        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #1a1a1a; }
+                        h1 { color: #003366; text-align: center; border-bottom: 2px solid #A32638; padding-bottom: 10px; margin-bottom: 20px;}
+                        h2 { color: #003366; font-size: 14pt; margin-top: 25px; border-bottom: 1px solid #ccc; padding-bottom: 5px;}
+                        h3 { color: #A32638; font-size: 12pt; }
+                        .info-box { background-color: #f0f4f8; padding: 15px; border: 1px solid #003366; text-align: center; margin-bottom: 20px;}
+                        .score { font-size: 24pt; font-weight: bold; color: #A32638; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                        th, td { border: 1px solid #999; padding: 8px; text-align: left; }
+                        th { background-color: #003366; color: white; }
+                        .strength { color: #107c41; font-weight: bold; }
+                        .weakness { color: #A32638; font-weight: bold; }
+                        .recommendation-box { background-color: #ffffe0; padding: 10px; border-left: 4px solid #C5A059; margin-top:10px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>C1 Advanced: Pedagogical Analytics Report</h1>
+                    
+                    <div class="info-box">
+                        <p><strong>Candidate Name:</strong> ${gradingData.candidate}</p>
+                        <p><strong>Course:</strong> English 3 (E22101) | <strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                        <p>Total Score: <span class="score">${gradingData.totalScore} / 50</span> (${Math.round(gradingData.percentage)}%)</p>
+                        <p><strong>${gradingData.grade}</strong></p>
+                    </div>
+                    
+                    <h2>1. Sectional Overview & Item-Wise Analysis</h2>
+                    <table>
+                        <tr>
+                            <th>Section (Focus)</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th>Item Errors & Targeted Improvement</th>
+                        </tr>
+            `;
+
+            for (const [sec, data] of Object.entries(gradingData.sections)) {
+                let percent = (data.correct / data.total) * 100;
+                let status = percent >= 80 ? '<span class="strength">Strength</span>' : (percent >= 60 ? 'Satisfactory' : '<span class="weakness">Area for Improvement</span>');
+                
+                let errorDetails = "None. Perfect performance.";
+                if (data.errors.length > 0) {
+                    errorDetails = `<ul style="margin:0; padding-left: 15px;">`;
+                    data.errors.forEach(err => {
+                        errorDetails += `<li><strong>Q${err.id.replace('q','')}:</strong> Answered <em>"${err.given}"</em> (Expected: <em>${err.expected}</em>)</li>`;
+                    });
+                    errorDetails += `</ul>`;
+                }
+
+                html += `
+                        <tr>
+                            <td width="25%"><strong>${sec}</strong><br><span style="font-size:10pt; color:#555;">${sections[sec].focus}</span></td>
+                            <td width="15%">${data.correct}/${data.total}<br>(${Math.round(percent)}%)</td>
+                            <td width="15%">${status}</td>
+                            <td width="45%">${errorDetails}</td>
+                        </tr>
+                `;
+            }
+
+            html += `
+                    </table>
+
+                    <h2>2. Two-Month Lesson Design Recommendations</h2>
+                    <p>Based on the candidate's performance across the 5 domains, the following pedagogical focus is recommended for the upcoming 8-week period:</p>
+            `;
+
+            // Auto-generate lesson plan recommendations based on weaknesses
+            let planAdded = false;
+            if (gradingData.sections["Part 1: Multiple-Choice Cloze"].correct < 6) {
+                html += `
+                <div class="recommendation-box">
+                    <h3>Focus 1: Collocations & Dependent Prepositions</h3>
+                    <p><strong>Action:</strong> Allocate weeks 1-2 to identifying words that naturally co-occur (e.g., 'rely on', 'on the contrary'). Introduce vocabulary journaling.</p>
+                </div>`; planAdded = true;
+            }
+            if (gradingData.sections["Part 2: Open Cloze"].correct < 6) {
+                html += `
+                <div class="recommendation-box">
+                    <h3>Focus 2: Stative Verbs & Connectors</h3>
+                    <p><strong>Action:</strong> Allocate weeks 3-4 to deep-diving into verbs of perception/cognition that resist continuous forms. Practice contrastive conjunctions.</p>
+                </div>`; planAdded = true;
+            }
+            if (gradingData.sections["Part 3: Word Formation"].correct < 6) {
+                html += `
+                <div class="recommendation-box">
+                    <h3>Focus 3: Adjective Morphology & Comparisons</h3>
+                    <p><strong>Action:</strong> Allocate weeks 5-6 to affixation (prefixes/suffixes) and irregular comparatives/superlatives. Discuss absolute adjectives (e.g., unique, perfect).</p>
+                </div>`; planAdded = true;
+            }
+            if (gradingData.sections["Part 4: Key Word Transformation"].correct < 9) {
+                html += `
+                <div class="recommendation-box">
+                    <h3>Focus 4: Advanced Syntax & Modals of Deduction</h3>
+                    <p><strong>Action:</strong> Allocate weeks 7-8 to grammatical agility. Practice rewriting sentences using modal perfects (e.g., 'must have done', 'can't have received') and complex tenses.</p>
+                </div>`; planAdded = true;
+            }
+
+            if (!planAdded) {
+                html += `
+                <div class="recommendation-box">
+                    <h3>Advanced Enrichment (C1+ / C2)</h3>
+                    <p>The candidate shows exceptional mastery. The 2-month plan should focus on authentic, complex texts (academic journals, literature) and nuance in productive skills (speaking/writing) rather than mechanical grammar drills.</p>
+                </div>`;
+            }
+
+            html += `
+                    <br><br><br>
+                    <p style="text-align: center; color: #777; font-size: 10pt;">
+                        <em>Generated securely by the Academic Evaluation Engine.</em>
+                    </p>
+                </body>
+                </html>
+            `;
+            return html;
+        }
+
+        function downloadReport() {
+            const htmlContent = generateWordHTML();
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+            
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const safeName = gradingData.candidate.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'student';
+            link.href = url;
+            link.download = `C1_Report_${safeName}.doc`;
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
